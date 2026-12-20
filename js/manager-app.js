@@ -1,11 +1,11 @@
 /**
  * Класс TazaKilemManagerCalc на базе jQuery
- * Калькулятор для расчета стоимости стирки ковров (450 тг/м²)
+ * Калькулятор для расчета стоимости стирки ковров (500 тг/м²)
  * и прямой отправки квитанции на номер клиента в WhatsApp на KZ / RU.
  */
 class TazaKilemManagerCalc {
   constructor(config = {}) {
-    this.pricePerSqm = config.pricePerSqm || 450;
+    this.pricePerSqm = config.pricePerSqm || 500;
     this.storageKey = 'taza_kilem_manager_lang';
     this.currentLang = localStorage.getItem(this.storageKey) || 'ru';
 
@@ -19,7 +19,7 @@ class TazaKilemManagerCalc {
         lbl_address: 'Адрес клиента',
         ph_address: 'п. Шиели, ул. Абая, 15',
 
-        sec_carpets_title: '2. Размеры ковров (450 ₸ / м²)',
+        sec_carpets_title: '2. Размеры ковров (500 ₸ / м²)',
         sec_carpets_hint: 'Новая строка добавляется автоматически',
         carpet_prefix: 'Ковер №',
         lbl_length: 'Длина (м)',
@@ -51,7 +51,7 @@ class TazaKilemManagerCalc {
         lbl_address: 'Клиент мекенжайы',
         ph_address: 'Шиелі кенті, Абай көшесі, 15',
 
-        sec_carpets_title: '2. Кілем өлшемдері (450 ₸ / м²)',
+        sec_carpets_title: '2. Кілем өлшемдері (500 ₸ / м²)',
         sec_carpets_hint: 'Жаңа жол автоматты түрде қосылады',
         carpet_prefix: 'Кілем №',
         lbl_length: 'Ұзындығы (м)',
@@ -323,8 +323,8 @@ class TazaKilemManagerCalc {
     messageParts.push('');
     messageParts.push(
       isKz
-        ? `Жалпы ауданы: *${totalArea.toFixed(2)} м²*\nЖалпы сомасы: *${totalPrice.toLocaleString('ru-RU')} ₸* (450 ₸/м²)`
-        : `Общая площадь: *${totalArea.toFixed(2)} м²*\nИтого к оплате: *${totalPrice.toLocaleString('ru-RU')} ₸* (450 ₸/м²)`
+        ? `Жалпы ауданы: *${totalArea.toFixed(2)} м²*\nЖалпы сомасы: *${totalPrice.toLocaleString('ru-RU')} ₸* (500 ₸/м²)`
+        : `Общая площадь: *${totalArea.toFixed(2)} м²*\nИтого к оплате: *${totalPrice.toLocaleString('ru-RU')} ₸* (500 ₸/м²)`
     );
 
     // Адрес и график развозки (добавляются, если заполнены)
@@ -366,6 +366,6 @@ class TazaKilemManagerCalc {
 // Инициализация класса после загрузки DOM
 $(function () {
   window.tazaKilemManager = new TazaKilemManagerCalc({
-    pricePerSqm: 450
+    pricePerSqm: 500
   });
 });
